@@ -42,6 +42,7 @@
 ========================================================= */
 html {
     scroll-behavior: smooth;
+    height: 100%;
 }
 
 body {
@@ -604,4 +605,34 @@ main h3:hover {
 /* Expand underline on hover */
 main h3:hover::after {
     width: 120px;
+}
+/* =========================================================
+   ABOUT CREATOR
+========================================================= */
+
+.about-creator {
+    margin: 2rem 0;
+}
+
+.creator-container {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.creator-photo {
+    width: 250px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.creator-text {
+    flex: 1;
+    min-width: 90px;
+}
+
+.creator-text p {
+    line-height: 1.8;
+    margin-bottom: 1rem;
 }
