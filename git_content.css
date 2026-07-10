@@ -3,27 +3,31 @@
 ========================================================= */
 :root {
     --primary-color: #3e1023;
-    --primary-dark: #2a0b18;
+    --primary-dark: #5b1a35;
     --accent-color: #188038;
 
     --background-color: #f8f2f2;
     --surface-color: #ffffff;
 
-    --text-color: #1f1f1f;
+    --text-color: #1c1c1c;
+    --muted-text: #5f6368;
     --text-light: #5f6368;
 
-    --border-color: #d9d9d9;
+    --border-color: #dddddd;
 
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 8px 18px rgba(0, 0, 0, 0.12);
 
-    --radius-sm: 8px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
-
-    --transition: all 0.3s ease;
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
 
     --max-width: 1200px;
+
+    --font-main: "Inter", "Segoe UI", Arial, sans-serif;
+    --font-code: "Fira Code", "Courier New", monospace;
+
+    --radius-md: 10px;
+    --radius-lg: 14px;
 }
 
 /* =========================================================
@@ -132,7 +136,7 @@ header {
 
     padding: 3rem 1.5rem;
 
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-lg);
 }
 
 header h1 {
@@ -212,6 +216,10 @@ nav ul li ul.dropdown {
     left: 0;
 
     min-width: 260px;
+    max-height: 320px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
 
     background-color: white;
 
@@ -227,6 +235,11 @@ nav ul li ul.dropdown {
         opacity var(--transition-normal),
         transform var(--transition-normal),
         visibility var(--transition-normal);
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-color) #f1f1f1;
+
+    scroll-behavior: smooth;
 }
 
 /* Dropdown items */
@@ -268,23 +281,21 @@ nav ul li:hover ul.dropdown {
 }
 
 /* Chrome, Edge, Safari */
-.dropdown-scrollbar::-webkit-scrollbar {
-    width: 10px;
+nav ul li ul.dropdown::-webkit-scrollbar {
+    width: 8px;
 }
 
-.dropdown-scrollbar::-webkit-scrollbar-track {
+nav ul li ul.dropdown::-webkit-scrollbar-track {
     background: #f1f1f1;
-    border-radius: 10px;
 }
 
-.dropdown-scrollbar::-webkit-scrollbar-thumb {
-    background: #888;
-    border-radius: 10px;
-    transition: background 0.3s ease;
+nav ul li ul.dropdown::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 999px;
 }
 
-.dropdown-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #555;
+nav ul li ul.dropdown::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
 }
 
 /* =========================================================
@@ -306,7 +317,6 @@ section {
     margin-bottom: 2.5rem;
     padding: 2.5rem;
 
-    border-radius: var(--radius-lg);
 
     box-shadow: var(--shadow-sm);
 
@@ -348,7 +358,6 @@ pre {
 
     overflow-x: auto;
 
-    border-radius: var(--radius-md);
 
     background: #111827;
 
